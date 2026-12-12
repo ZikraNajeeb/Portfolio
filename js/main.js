@@ -87,47 +87,61 @@ if (customCursor && hasFinePointer) {
   });
 }
 
-// Real form submission via Formspree (https://formspree.io) — a free third-party service that
-// emails a form's data straight to an inbox with no backend/server of your own needed. Both the
-// Request form and the quick Contact form use this same handler. IMPORTANT: the `action` URL on
-// each <form> still says "YOUR_FORM_ID" — create a free Formspree account, create a form there,
-// and replace YOUR_FORM_ID in both forms' action attributes with your real form ID before this
-// will actually deliver anywhere.
+// Contact form → FormSubmit (formsubmit.co), the same free service the Request Resume pop-up uses:
+// it emails each message to the inbox in the form's action URL, no server of our own needed.
+// FormSubmit only replies after it has sent the email (often 5-20 s), so the thank-you shows as soon
+// as it succeeds or after 2 s, while the request finishes in the background (keepalive). If the
+// request is blocked outright (ad blocker etc.), fall back to a normal form post that returns here.
 function wireFormspreeForm(form) {
   const statusEl = form.querySelector('.form-status');
   const submitBtn = form.querySelector('button[type="submit"]');
+  const showOk = () => { if (statusEl) { statusEl.textContent = "Thanks, your message has been sent. I'll get back to you soon."; statusEl.className = 'form-status is-success'; } };
+  if (location.hash === '#message-sent') {
+    showOk();
+    history.replaceState(null, '', location.pathname + location.search + '#contact');
+  }
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
-    if (form.action.includes('YOUR_FORM_ID')) {
-      if (statusEl) {
-        statusEl.textContent = 'Not connected yet — replace YOUR_FORM_ID in the form action with your real Formspree form ID.';
-        statusEl.className = 'form-status is-error';
-      }
-      return;
-    }
-    if (customCursor && hasFinePointer) {
-      customCursor.classList.add('is-loading', 'has-label');
-      if (ccLabel) ccLabel.textContent = 'Sending...';
-    }
-    if (submitBtn) submitBtn.disabled = true;
+    if (!form.checkValidity()) { form.reportValidity(); return; }
+    const name = form.name.value.trim(), email = form.email.value.trim(), message = form.message.value.trim();
+    const fields = { name, email, message, _subject: `New portfolio message from ${name}`, _template: 'table', _captcha: 'false', _replyto: email };
+    if (form._honey && form._honey.value) return; // bots fill the hidden field
+    if (submitBtn) { submitBtn.disabled = true; submitBtn.dataset.label = submitBtn.textContent; submitBtn.textContent = 'Sending...'; }
     if (statusEl) { statusEl.textContent = ''; statusEl.className = 'form-status'; }
     try {
-      const res = await fetch(form.action, {
+      const sendP = fetch(form.action, {
         method: 'POST',
-        body: new FormData(form),
-        headers: { Accept: 'application/json' }
+        headers: { Accept: 'application/json' },
+        body: new URLSearchParams(fields),
+        keepalive: true,
+      }).then(async (res) => {
+        const data = await res.json().catch(() => ({}));
+        const activating = /activat/i.test(String(data.message || ''));
+        if (!res.ok || !(String(data.success) === 'true' || activating)) throw new Error('send failed');
       });
-      if (res.ok) {
-        if (statusEl) { statusEl.textContent = "Thanks — I'll get back to you soon."; statusEl.className = 'form-status is-success'; }
-        form.reset();
-      } else {
-        throw new Error('submission failed');
-      }
+      let shown = false;
+      sendP.catch(() => {
+        if (!shown || !statusEl) return;
+        statusEl.textContent = "Sorry, that didn't go through. Please email ishranajeeb@gmail.com directly.";
+        statusEl.className = 'form-status is-error';
+      });
+      await Promise.race([sendP, new Promise((r) => setTimeout(r, 2000))]);
+      shown = true;
+      showOk();
+      form.reset();
     } catch {
-      if (statusEl) { statusEl.textContent = 'Something went wrong — please email ishranajeeb@gmail.com directly instead.'; statusEl.className = 'form-status is-error'; }
+      try {
+        const plain = document.createElement('form');
+        plain.method = 'POST'; plain.action = form.action.replace('/ajax/', '/'); plain.style.display = 'none';
+        const back = location.href.split('#')[0] + '#message-sent';
+        Object.entries({ ...fields, _next: back }).forEach(([k, v]) => { const i = document.createElement('input'); i.type = 'hidden'; i.name = k; i.value = v; plain.appendChild(i); });
+        document.body.appendChild(plain); plain.submit();
+        return;
+      } catch {
+        if (statusEl) { statusEl.textContent = "Couldn't send right now. Please email ishranajeeb@gmail.com directly."; statusEl.className = 'form-status is-error'; }
+      }
     } finally {
-      if (submitBtn) submitBtn.disabled = false;
-      if (customCursor && hasFinePointer) customCursor.classList.remove('is-loading', 'has-label', 'is-hover');
+      if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = submitBtn.dataset.label || 'Send Message'; }
     }
   });
 }
