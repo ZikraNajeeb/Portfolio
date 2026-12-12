@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>3D Character Modelling | Khairul Ishra</title>
+<meta name="description" content="3D character modelling work by Khairul Ishra: renders, sculpts, poses and process videos." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root { --bg: #050505; --panel: #0e0c0c; --line: #241c1b; --white: #f5f5f5; --muted: #a9a2a1; --red: #f9452d; --font: 'Inter', system-ui, sans-serif; color-scheme: dark; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--white); font-family: var(--font); font-weight: 300; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; text-decoration: none; }
+  .wrap { max-width: 1280px; margin: 0 auto; padding-inline: max(16px, 5vw); }
+  .topbar { position: sticky; top: 0; z-index: 20; background: rgba(5,5,5,.88); border-bottom: 1px solid var(--line); }
+  .topbar .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  .back { display: inline-flex; align-items: center; gap: 10px; font-size: .85rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); transition: color .2s; }
+  .back:hover, .back:focus-visible { color: var(--white); }
+  .back span { color: var(--red); font-size: 1.1rem; }
+  .brand { font-weight: 500; letter-spacing: .02em; }
+  header.page { padding-block: 64px 36px; }
+  .label { font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin: 0 0 10px; }
+  h1 { font-size: clamp(2.6rem, 6vw, 5.2rem); font-weight: 600; letter-spacing: -.03em; line-height: 1; margin: 0 0 16px; text-wrap: balance; }
+  .dot { color: var(--red); }
+  .sub { color: var(--muted); font-size: 1.05rem; max-width: 60ch; margin: 0; line-height: 1.6; }
+  .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; padding-bottom: 96px; }
+  @media (max-width: 1100px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 560px) { .grid { grid-template-columns: 1fr; } }
+  .card { display: block; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--panel); cursor: pointer; text-align: left; padding: 0; color: inherit; font: inherit; transition: transform .35s ease, border-color .35s ease; }
+  .card:hover, .card:focus-visible { transform: translateY(-4px); border-color: rgba(249,69,45,.6); outline: none; }
+  .card-media { aspect-ratio: 4 / 5; background-size: cover; background-position: center top; background-color: #000; transition: transform .6s ease; }
+  .card:hover .card-media { transform: scale(1.03); }
+  .card-media-wrap { overflow: hidden; }
+  .card-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 18px 20px; }
+  .card-name { font-size: 1.35rem; font-weight: 600; letter-spacing: -.01em; margin: 0; }
+  .card-tag { font-size: .85rem; color: var(--muted); margin: 4px 0 0; }
+  .card-meta { font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; color: var(--red); margin: 8px 0 0; }
+  .card-arrow { color: var(--red); font-size: 1.4rem; flex-shrink: 0; }
+
+  /* Character gallery */
+  .gallery { position: fixed; inset: 0; z-index: 30; background: var(--bg); overflow-y: auto; }
+  .gallery-top { position: sticky; top: 0; z-index: 2; background: rgba(5,5,5,.92); border-bottom: 1px solid var(--line); }
+  .gallery-top .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 16px; }
+  .btn-text { background: none; border: 0; color: var(--muted); font: inherit; font-size: .85rem; letter-spacing: .08em; text-transform: uppercase; cursor: pointer; display: inline-flex; gap: 10px; align-items: center; padding: 8px 0; }
+  .btn-text:hover, .btn-text:focus-visible { color: var(--white); }
+  .btn-text span { color: var(--red); font-size: 1.1rem; }
+  .gallery-head { padding-block: 40px 28px; }
+  .gallery-head h2 { font-size: clamp(2.2rem, 5vw, 4rem); font-weight: 600; letter-spacing: -.03em; margin: 0 0 8px; line-height: 1; }
+  .masonry { display: flex; align-items: flex-start; gap: 16px; padding-bottom: 80px; }
+  .masonry-col { flex: 1 1 0; min-width: 0; }
+  .tile { break-inside: avoid; margin: 0 0 16px; display: block; width: 100%; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: #000; cursor: zoom-in; padding: 0; position: relative; }
+  .tile:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+  .tile img, .tile video { display: block; width: 100%; height: auto; }
+  .tile.is-video { cursor: pointer; }
+  .play { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; }
+  .play i { width: 64px; height: 64px; border-radius: 50%; background: var(--red); display: grid; place-items: center; box-shadow: 0 10px 30px rgba(249,69,45,.45); }
+  .play i::before { content: ""; border-style: solid; border-width: 11px 0 11px 18px; border-color: transparent transparent transparent #fff; margin-left: 4px; }
+  .tile-cap { position: absolute; left: 12px; bottom: 10px; font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; background: rgba(0,0,0,.65); padding: 4px 8px; border-radius: 4px; }
+
+  /* Viewer */
+  .viewer { position: fixed; inset: 0; z-index: 50; background: rgba(0,0,0,.94); display: grid; grid-template-rows: auto 1fr; }
+  .viewer-top { display: flex; justify-content: space-between; align-items: center; padding: 14px max(16px, 3vw); color: var(--muted); font-size: .85rem; letter-spacing: .08em; }
+  .viewer-stage { position: relative; display: grid; place-items: center; padding: 0 64px 24px; min-height: 0; }
+  .viewer-stage img, .viewer-stage video { max-width: 100%; max-height: calc(100vh - 110px); object-fit: contain; border-radius: 6px; background: #000; }
+  .nav { position: absolute; top: 50%; transform: translateY(-50%); width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--line); background: rgba(14,12,12,.85); color: var(--white); font-size: 1.4rem; cursor: pointer; }
+  .nav:hover, .nav:focus-visible { border-color: var(--red); color: var(--red); outline: none; }
+  .nav.prev { left: 10px; } .nav.next { right: 10px; }
+  .close { background: none; border: 0; color: var(--white); font-size: 2rem; line-height: 1; cursor: pointer; padding: 4px 8px; }
+  .close:hover, .close:focus-visible { color: var(--red); outline: none; }
+  /* 360 model */
+  .model-wrap { margin: 0 0 40px; }
+  .model-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 12px; }
+  .model-head .label { margin: 0; display: inline-flex; align-items: center; gap: 10px; }
+  .badge-360 { color: #fff; background: var(--red); border-radius: 4px; padding: 3px 7px; font-weight: 600; letter-spacing: .06em; }
+  .model-hint { margin: 0; font-size: .8rem; color: var(--muted); }
+  .model-stage { position: relative; height: min(78vh, 820px); min-height: 420px; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: radial-gradient(ellipse at 50% 40%, #2a1512 0%, #120b0a 45%, #050505 100%); }
+  .model-stage model-viewer { width: 100%; height: 100%; --poster-color: transparent; --progress-bar-color: transparent; background: transparent; outline: none; }
+  .model-poster { position: absolute; inset: 0; display: grid; place-items: center; background-size: cover; background-position: center 20%; }
+  .model-poster::before { content: ""; position: absolute; inset: 0; background: rgba(5,5,5,.55); }
+  .model-load { position: relative; display: inline-flex; align-items: center; gap: 14px; padding: 16px 26px; border-radius: 999px; border: 1px solid rgba(249,69,45,.7); background: rgba(14,12,12,.85); color: var(--white); font: inherit; cursor: pointer; text-align: left; transition: transform .25s ease, background .25s ease; }
+  .model-load:hover, .model-load:focus-visible { transform: scale(1.04); background: var(--red); outline: none; }
+  .model-load strong { display: block; font-size: 1.05rem; font-weight: 600; letter-spacing: .02em; }
+  .model-load small { display: block; font-size: .75rem; color: rgba(255,255,255,.75); margin-top: 2px; }
+  .cube { width: 26px; height: 26px; border: 2px solid currentColor; border-radius: 4px; transform: rotate(45deg); animation: spin360 4s linear infinite; flex-shrink: 0; }
+  @keyframes spin360 { to { transform: rotate(405deg); } }
+  .model-progress { position: absolute; left: 50%; bottom: 28px; transform: translateX(-50%); width: min(320px, 70%); text-align: center; font-size: .8rem; color: var(--muted); letter-spacing: .06em; pointer-events: none; }
+  .model-progress-bar { height: 3px; width: 0; background: var(--red); border-radius: 3px; margin-bottom: 8px; transition: width .2s; box-shadow: 0 0 12px rgba(249,69,45,.7); }
+  @media (max-width: 640px) { .model-stage { height: 70vh; min-height: 360px; } }
+  @media (prefers-reduced-motion: reduce) { .cube { animation: none; } }
+  [hidden] { display: none !important; }
+  @media (max-width: 640px) { .viewer-stage { padding: 0 8px 70px; } .nav { top: auto; bottom: 12px; transform: none; } .nav.prev { left: 30%; } .nav.next { right: 30%; } }
+  @media (prefers-reduced-motion: reduce) { .card, .card-media { transition: none; } }
+</style>
+</head>
+<body>
+  <div class="topbar"><div class="wrap">
+    <a class="back" href="index.html#work"><span>&larr;</span> Back to portfolio</a>
+    <a class="brand" href="index.html">Khairul Ishra</a>
+  </div></div>
+
+  <main class="wrap">
+    <header class="page">
+      <p class="label">Projects</p>
+      <h1>3D Character Modelling<span class="dot">.</span></h1>
+      <p class="sub">Select a character to see its renders, sculpts, poses and process videos.</p>
+    </header>
+    <section class="grid" id="charGrid" aria-label="Characters"></section>
+  </main>
+
+  <section class="gallery" id="gallery" hidden aria-labelledby="galleryTitle">
+    <div class="gallery-top"><div class="wrap">
+      <button type="button" class="btn-text" id="galleryBack"><span>&larr;</span> All characters</button>
+      <a class="brand" href="index.html">Khairul Ishra</a>
+    </div></div>
+    <div class="wrap">
+      <div class="gallery-head">
+        <p class="label" id="galleryTag"></p>
+        <h2 id="galleryTitle"></h2>
+        <p class="sub" id="galleryMeta"></p>
+      </div>
+      <div class="model-wrap" id="modelWrap" hidden>
+        <div class="model-head">
+          <p class="label"><span class="badge-360">360&deg;</span> Interactive 3D model</p>
+          <p class="model-hint" id="modelHint">Drag to rotate &middot; Scroll or pinch to zoom &middot; Double-click to reset</p>
+        </div>
+        <div class="model-stage" id="modelStage">
+          <div class="model-poster" id="modelPoster">
+            <button type="button" class="model-load" id="modelLoad"><span class="cube" aria-hidden="true"></span><span><strong>View in 3D</strong><small id="modelSize"></small></span></button>
+          </div>
+          <div class="model-progress" id="modelProgress" hidden><div class="model-progress-bar" id="modelBar"></div><span id="modelPct">Loading 0%</span></div>
+        </div>
+      </div>
+      <div class="masonry" id="galleryGrid"></div>
+    </div>
+  </section>
+
+  <div class="viewer" id="viewer" hidden role="dialog" aria-modal="true" aria-label="Media viewer">
+    <div class="viewer-top"><span id="viewerCount"></span><button type="button" class="close" id="viewerClose" aria-label="Close">&times;</button></div>
+    <div class="viewer-stage" id="viewerStage">
+      <button type="button" class="nav prev" id="viewerPrev" aria-label="Previous">&lsaquo;</button>
+      <div id="viewerMedia"></div>
+      <button type="button" class="nav next" id="viewerNext" aria-label="Next">&rsaquo;</button>
+    </div>
+  </div>
+
+<script>
+const CHARACTERS = {"nira": {"name": "NIRA", "tag": "The Ghost", "model": {"src": "assets/characters/nira/model.glb?v=4", "poster": "assets/characters/nira/01.jpg", "mb": 12}, "items": [{"type": "image", "src": "assets/characters/nira/01.jpg", "w": 1223, "h": 1600}, {"type": "image", "src": "assets/characters/nira/02.jpg", "w": 1223, "h": 1600}, {"type": "image", "src": "assets/characters/nira/03.jpg", "w": 1223, "h": 1600}, {"type": "image", "src": "assets/characters/nira/04.jpg", "w": 1223, "h": 1600}, {"type": "image", "src": "assets/characters/nira/05.jpg", "w": 1223, "h": 1600}, {"type": "image", "src": "assets/characters/nira/06.jpg", "w": 1223, "h": 1600}, {"type": "image", "src": "assets/characters/nira/07.jpg", "w": 1600, "h": 900}, {"type": "image", "src": "assets/characters/nira/08.jpg", "w": 1600, "h": 900}, {"type": "image", "src": "assets/characters/nira/09.jpg", "w": 1600, "h": 900}, {"type": "image", "src": "assets/characters/nira/10.jpg", "w": 1600, "h": 900}, {"type": "image", "src": "assets/characters/nira/11.jpg", "w": 1600, "h": 900}, {"type": "image", "src": "assets/characters/nira/12.jpg", "w": 1600, "h": 900}, {"type": "image", "src": "assets/characters/nira/13.jpg", "w": 1600, "h": 900}, {"type": "image", "src": "assets/characters/nira/14.jpg", "w": 1600, "h": 900}]}, "sara": {"name": "Sara", "tag": "Character &amp; Poses", "items": [{"type": "image", "src": "assets/characters/sara/01.jpg", "w": 1080, "h": 1350}, {"type": "image", "src": "assets/characters/sara/02.jpg", "w": 1080, "h": 1350}, {"type": "image", "src": "assets/characters/sara/03.jpg", "w": 1080, "h": 1350}, {"type": "image", "src": "assets/characters/sara/04.jpg", "w": 1080, "h": 1350}, {"type": "image", "src": "assets/characters/sara/05.jpg", "w": 1080, "h": 1350}, {"type": "image", "src": "assets/characters/sara/06.jpg", "w": 1080, "h": 1350}, {"type": "image", "src": "assets/characters/sara/07.jpg", "w": 1080, "h": 1350}, {"type": "image", "src": "assets/characters/sara/08.jpg", "w": 1080, "h": 1350}, {"type": "image", "src": "assets/characters/sara/09.jpg", "w": 1080, "h": 1350}, {"type": "image", "src": "assets/characters/sara/10.jpg", "w": 1080, "h": 1350}, {"type": "image", "src": "assets/characters/sara/11.jpg", "w": 1080, "h": 1350}, {"type": "image", "src": "assets/characters/sara/12.jpg", "w": 1080, "h": 1350}, {"type": "image", "src": "assets/characters/sara/13.jpg", "w": 1080, "h": 1350}, {"type": "image", "src": "assets/characters/sara/14.jpg", "w": 1080, "h": 1350}, {"type": "image", "src": "assets/characters/sara/15.jpg", "w": 1080, "h": 1350}, {"type": "image", "src": "assets/characters/sara/16.jpg", "w": 1080, "h": 1350}]}, "dian": {"name": "Dian", "tag": "Modelling Process", "cover": "assets/characters/dian/cover.jpg", "items": [{"type": "image", "src": "assets/characters/dian/01.jpg", "w": 1600, "h": 900}, {"type": "image", "src": "assets/characters/dian/02.jpg", "w": 1600, "h": 900}, {"type": "image", "src": "assets/characters/dian/03.jpg", "w": 1600, "h": 900}, {"type": "image", "src": "assets/characters/dian/04.jpg", "w": 1600, "h": 905}, {"type": "image", "src": "assets/characters/dian/05.jpg", "w": 1600, "h": 900}, {"type": "image", "src": "assets/characters/dian/06.jpg", "w": 900, "h": 1600}, {"type": "image", "src": "assets/characters/dian/07.jpg", "w": 900, "h": 1600}, {"type": "image", "src": "assets/characters/dian/08.jpg", "w": 900, "h": 1600}, {"type": "image", "src": "assets/characters/dian/09.jpg", "w": 900, "h": 1600}, {"type": "image", "src": "assets/characters/dian/10.jpg", "w": 900, "h": 1600}, {"type": "image", "src": "assets/characters/dian/11.jpg", "w": 900, "h": 1600}, {"type": "image", "src": "assets/characters/dian/12.jpg", "w": 900, "h": 1600}, {"type": "image", "src": "assets/characters/dian/13.jpg", "w": 900, "h": 1600}, {"type": "image", "src": "assets/characters/dian/14.jpg", "w": 900, "h": 1600}, {"type": "image", "src": "assets/characters/dian/15.jpg", "w": 900, "h": 1600}, {"type": "video", "src": "assets/characters/dian/video-16.mp4", "title": "3D Character Modellin Process"}, {"type": "video", "src": "assets/characters/dian/video-17.mp4", "title": "zbrush turntable video - Khairul Ishra Najeeb"}]}, "arvion": {"name": "Arvion", "tag": "Arvion the Brave", "items": [{"type": "image", "src": "assets/characters/arvion/01.jpg?v=3", "w": 1600, "h": 900}, {"type": "image", "src": "assets/characters/arvion/02.jpg?v=3", "w": 1000, "h": 1400}, {"type": "image", "src": "assets/characters/arvion/03.jpg?v=3", "w": 1000, "h": 1400}, {"type": "image", "src": "assets/characters/arvion/04.jpg?v=3", "w": 1000, "h": 1400}, {"type": "image", "src": "assets/characters/arvion/05.jpg?v=3", "w": 1000, "h": 1400}, {"type": "image", "src": "assets/characters/arvion/06.jpg?v=3", "w": 1000, "h": 1400}, {"type": "image", "src": "assets/characters/arvion/07.jpg?v=3", "w": 1000, "h": 1400}, {"type": "image", "src": "assets/characters/arvion/08.jpg?v=3", "w": 1000, "h": 1400}, {"type": "image", "src": "assets/characters/arvion/09.jpg?v=3", "w": 1000, "h": 1400}, {"type": "image", "src": "assets/characters/arvion/10.jpg?v=3", "w": 1000, "h": 1400}, {"type": "image", "src": "assets/characters/arvion/11.jpg?v=3", "w": 1510, "h": 844}, {"type": "image", "src": "assets/characters/arvion/12.jpg?v=3", "w": 1600, "h": 900}, {"type": "image", "src": "assets/characters/arvion/13.jpg?v=3", "w": 1600, "h": 900}, {"type": "image", "src": "assets/characters/arvion/14.jpg?v=3", "w": 1510, "h": 844}, {"type": "image", "src": "assets/characters/arvion/15.jpg?v=3", "w": 1600, "h": 900}, {"type": "image", "src": "assets/characters/arvion/16.jpg?v=3", "w": 1600, "h": 900}, {"type": "image", "src": "assets/characters/arvion/17.jpg?v=3", "w": 1510, "h": 844}, {"type": "image", "src": "assets/characters/arvion/18.jpg?v=3", "w": 1600, "h": 900}, {"type": "image", "src": "assets/characters/arvion/19.jpg?v=3", "w": 1510, "h": 844}, {"type": "image", "src": "assets/characters/arvion/20.jpg?v=3", "w": 1600, "h": 900}, {"type": "image", "src": "assets/characters/arvion/21.jpg?v=3", "w": 1600, "h": 900}, {"type": "image", "src": "assets/characters/arvion/22.jpg?v=3", "w": 1600, "h": 900}, {"type": "image", "src": "assets/characters/arvion/23.jpg?v=3", "w": 1600, "h": 900}, {"type": "image", "src": "assets/characters/arvion/24.jpg?v=3", "w": 1600, "h": 900}, {"type": "image", "src": "assets/characters/arvion/25.jpg?v=3", "w": 1600, "h": 900}, {"type": "image", "src": "assets/characters/arvion/26.jpg?v=3", "w": 1600, "h": 900}, {"type": "image", "src": "assets/characters/arvion/27.jpg?v=3", "w": 1600, "h": 900}, {"type": "image", "src": "assets/characters/arvion/28.jpg?v=3", "w": 1510, "h": 844}, {"type": "image", "src": "assets/characters/arvion/29.jpg?v=3", "w": 1600, "h": 900}, {"type": "image", "src": "assets/characters/arvion/30.jpg?v=3", "w": 1600, "h": 900}, {"type": "image", "src": "assets/characters/arvion/31.jpg?v=3", "w": 1600, "h": 900}, {"type": "image", "src": "assets/characters/arvion/32.jpg?v=3", "w": 1600, "h": 900}, {"type": "image", "src": "assets/characters/arvion/33.jpg?v=3", "w": 1510, "h": 844}, {"type": "image", "src": "assets/characters/arvion/34.jpg?v=3", "w": 1000, "h": 1400}, {"type": "image", "src": "assets/characters/arvion/35.jpg?v=3", "w": 1600, "h": 900}, {"type": "image", "src": "assets/characters/arvion/36.jpg?v=3", "w": 1600, "h": 900}, {"type": "image", "src": "assets/characters/arvion/37.jpg?v=3", "w": 1600, "h": 900}], "cover": "assets/characters/arvion/cover.jpg?v=4"}};
+const ORDER = ["nira", "sara", "dian", "arvion"];
+
+const countText = (items) => {
+  const p = items.filter((i) => i.type === 'image').length;
+  const v = items.filter((i) => i.type === 'video').length;
+  return [p ? `${p} photo${p > 1 ? 's' : ''}` : '', v ? `${v} video${v > 1 ? 's' : ''}` : ''].filter(Boolean).join(' · ');
+};
+
+// Character cards
+const grid = document.getElementById('charGrid');
+ORDER.forEach((slug) => {
+  const c = CHARACTERS[slug];
+  const cover = c.cover ? { src: c.cover } : c.items.find((i) => i.type === 'image');
+  const card = document.createElement('a');
+  card.className = 'card';
+  card.href = `#${slug}`;
+  card.innerHTML = `<div class="card-media-wrap"><div class="card-media" style="background-image:url('${cover.src}')"></div></div>
+    <div class="card-bar"><div><h2 class="card-name">${c.name}</h2><p class="card-tag">${c.tag}</p><p class="card-meta">${countText(c.items)}${c.model ? ' &middot; 360&deg; 3D model' : ''}</p></div><span class="card-arrow" aria-hidden="true">&rarr;</span></div>`;
+  grid.appendChild(card);
+});
+
+// Gallery (one character)
+const gallery = document.getElementById('gallery');
+const gGrid = document.getElementById('galleryGrid');
+let current = null;
+// Row-first masonry: each photo goes into the shortest column, so the order reads left to right (1, 2, 3 / 4, 5, 6 ...)
+let tiles = [];
+function layoutMasonry() {
+  const n = Math.max(1, Math.min(3, Math.floor(((gGrid.clientWidth || window.innerWidth) + 16) / 316)));
+  if (gGrid.dataset.cols === String(n) && gGrid.childElementCount) return;
+  gGrid.dataset.cols = String(n);
+  gGrid.innerHTML = '';
+  const cols = Array.from({ length: n }, () => { const d = document.createElement('div'); d.className = 'masonry-col'; gGrid.appendChild(d); return { el: d, h: 0 }; });
+  tiles.forEach((t) => { const col = cols.reduce((a, b) => (b.h < a.h - 0.01 ? b : a)); col.el.appendChild(t.el); col.h += t.r + 0.06; });
+}
+window.addEventListener('resize', () => { if (!gallery.hidden) layoutMasonry(); });
+
+function openGallery(slug) {
+  const c = CHARACTERS[slug];
+  if (!c) return closeGallery();
+  current = slug;
+  document.getElementById('galleryTitle').innerHTML = `${c.name}<span class="dot">.</span>`;
+  document.getElementById('galleryTag').innerHTML = c.tag;
+  document.getElementById('galleryMeta').textContent = countText(c.items);
+  gGrid.innerHTML = ''; gGrid.dataset.cols = ''; tiles = [];
+  c.items.forEach((it, idx) => {
+    const tile = document.createElement('button');
+    tile.type = 'button';
+    tile.className = 'tile' + (it.type === 'video' ? ' is-video' : '');
+    if (it.type === 'image') {
+      tile.setAttribute('aria-label', `Open image ${idx + 1}`);
+      tile.innerHTML = `<img src="${it.src}" alt="${c.name} ${idx + 1}" loading="lazy" width="${it.w}" height="${it.h}">`;
+    } else {
+      tile.setAttribute('aria-label', `Play video: ${it.title}`);
+      tile.innerHTML = `<video src="${it.src}#t=0.5" muted playsinline preload="metadata"></video><span class="play"><i></i></span><span class="tile-cap">Video</span>`;
+    }
+    tile.addEventListener('click', () => openViewer(idx));
+    tiles.push({ el: tile, r: it.type === 'image' ? it.h / it.w : 9 / 16 });
+  });
+  setupModel(c);
+  gallery.hidden = false;
+  layoutMasonry();
+  gallery.scrollTop = 0;
+  document.body.style.overflow = 'hidden';
+  document.title = `${c.name} | 3D Character Modelling | Khairul Ishra`;
+}
+// 360° model (only for characters that have one). The heavy .glb is not downloaded until "View in 3D" is clicked.
+const MV_SRC = 'https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js';
+const START_ORBIT = '0deg 85deg 100%';
+const modelWrap = document.getElementById('modelWrap');
+const modelStage = document.getElementById('modelStage');
+const modelPoster = document.getElementById('modelPoster');
+const modelProgress = document.getElementById('modelProgress');
+let mvScript = null;
+function loadModelViewer() {
+  if (window.customElements && customElements.get('model-viewer')) return Promise.resolve();
+  if (!mvScript) mvScript = new Promise((resolve, reject) => {
+    const s = document.createElement('script');
+    s.type = 'module'; s.src = MV_SRC;
+    s.onload = () => customElements.whenDefined('model-viewer').then(resolve);
+    s.onerror = () => { mvScript = null; reject(new Error('model-viewer failed to load')); };
+    document.head.appendChild(s);
+  });
+  return mvScript;
+}
+function teardownModel() {
+  const mv = modelStage.querySelector('model-viewer');
+  if (mv) mv.remove();
+  modelPoster.hidden = false;
+  modelProgress.hidden = true;
+}
+function setupModel(c) {
+  teardownModel();
+  if (!c.model) { modelWrap.hidden = true; return; }
+  modelWrap.hidden = false;
+  modelPoster.style.backgroundImage = `url('${c.model.poster}')`;
+  document.getElementById('modelSize').textContent = `Drag to spin 360° · ${c.model.mb} MB`;
+  document.getElementById('modelLoad').onclick = () => showModel(c);
+}
+function showModel(c) {
+  const bar = document.getElementById('modelBar');
+  const pct = document.getElementById('modelPct');
+  bar.style.width = '0'; pct.textContent = 'Loading 3D viewer…';
+  modelProgress.hidden = false;
+  loadModelViewer().then(() => {
+    if (CHARACTERS[current] !== c) return; // user left this character while loading
+    // Never let model-viewer drop below full resolution when the frame rate dips (its default is 50%, which looks blurry)
+    customElements.get('model-viewer').minimumRenderScale = 1;
+    const mv = document.createElement('model-viewer');
+    mv.setAttribute('src', c.model.src);
+    mv.setAttribute('alt', `${c.name} 3D character model, drag to rotate`);
+    mv.setAttribute('camera-controls', '');
+    mv.setAttribute('touch-action', 'pan-y');
+    mv.setAttribute('auto-rotate', '');
+    mv.setAttribute('auto-rotate-delay', '0');
+    mv.setAttribute('rotation-per-second', '18deg');
+    mv.setAttribute('interaction-prompt', 'none');
+    mv.setAttribute('shadow-intensity', '1');
+    mv.setAttribute('shadow-softness', '0.8');
+    mv.setAttribute('exposure', '1.05');
+    mv.setAttribute('environment-image', 'neutral');
+    mv.setAttribute('tone-mapping', 'neutral');
+    // Frame the character larger, and allow zooming right in to see detail
+    mv.setAttribute('camera-orbit', START_ORBIT);
+    mv.setAttribute('field-of-view', '24deg');
+    mv.setAttribute('min-camera-orbit', 'auto auto 15%');
+    mv.setAttribute('min-field-of-view', '8deg');
+    mv.setAttribute('loading', 'eager');
+    mv.addEventListener('progress', (e) => {
+      const p = Math.round((e.detail.totalProgress || 0) * 100);
+      bar.style.width = p + '%'; pct.textContent = `Loading model ${p}%`;
+    });
+    mv.addEventListener('load', () => { modelPoster.hidden = true; modelProgress.hidden = true; });
+    mv.addEventListener('error', () => { pct.textContent = 'Sorry, the 3D model could not be loaded.'; bar.style.width = '0'; });
+    mv.addEventListener('dblclick', () => { mv.cameraOrbit = START_ORBIT; mv.cameraTarget = 'auto auto auto'; mv.fieldOfView = '24deg'; mv.jumpCameraToGoal(); });
+    modelStage.prepend(mv);
+  }).catch(() => { pct.textContent = 'Sorry, the 3D viewer could not be loaded. Check your connection.'; });
+}
+
+function closeGallery() {
+  teardownModel();
+  current = null;
+  gallery.hidden = true;
+  document.body.style.overflow = '';
+  document.title = '3D Character Modelling | Khairul Ishra';
+}
+document.getElementById('galleryBack').addEventListener('click', () => { history.pushState(null, '', location.pathname); closeGallery(); });
+
+// Viewer (one photo or video, with previous / next)
+const viewer = document.getElementById('viewer');
+const vMedia = document.getElementById('viewerMedia');
+let vIndex = 0;
+function renderViewer() {
+  const items = CHARACTERS[current].items;
+  const it = items[vIndex];
+  vMedia.innerHTML = it.type === 'image'
+    ? `<img src="${it.src}" alt="${CHARACTERS[current].name} ${vIndex + 1}">`
+    : `<video src="${it.src}" controls autoplay playsinline></video>`;
+  document.getElementById('viewerCount').textContent = `${vIndex + 1} / ${items.length}`;
+}
+function openViewer(i) { vIndex = i; renderViewer(); viewer.hidden = false; document.getElementById('viewerClose').focus(); }
+function closeViewer() { viewer.hidden = true; vMedia.innerHTML = ''; }
+function step(d) { const n = CHARACTERS[current].items.length; vIndex = (vIndex + d + n) % n; renderViewer(); }
+document.getElementById('viewerClose').addEventListener('click', closeViewer);
+document.getElementById('viewerPrev').addEventListener('click', () => step(-1));
+document.getElementById('viewerNext').addEventListener('click', () => step(1));
+viewer.addEventListener('click', (e) => { if (e.target === viewer || e.target.id === 'viewerStage') closeViewer(); });
+document.addEventListener('keydown', (e) => {
+  if (!viewer.hidden) {
+    if (e.key === 'Escape') closeViewer();
+    if (e.key === 'ArrowRight') step(1);
+    if (e.key === 'ArrowLeft') step(-1);
+  } else if (!gallery.hidden && e.key === 'Escape') {
+    history.pushState(null, '', location.pathname); closeGallery();
+  }
+});
+let touchX = null;
+viewer.addEventListener('touchstart', (e) => { touchX = e.touches[0].clientX; }, { passive: true });
+viewer.addEventListener('touchend', (e) => { if (touchX === null) return; const dx = e.changedTouches[0].clientX - touchX; if (Math.abs(dx) > 50) step(dx < 0 ? 1 : -1); touchX = null; });
+
+// Open a character straight from the link (e.g. characters.html#nira) and support the back button
+function route() { const slug = location.hash.slice(1); closeViewer(); if (CHARACTERS[slug]) openGallery(slug); else closeGallery(); }
+window.addEventListener('hashchange', route);
+route();
+</script>
+</body>
+</html>

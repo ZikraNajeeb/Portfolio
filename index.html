@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Khairul Ishra — 3D Artist & Creative Designer</title>
+<meta name="description" content="Khairul Ishra is a Colombo, Sri Lanka based logo and motion designer — portfolio, skills, and experience, plus freelance logo/animation work and ready-made design assets." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=49" />
+</head>
+<body>
+
+  <div class="cursor-glow" aria-hidden="true"></div>
+  <div class="custom-cursor" id="customCursor" aria-hidden="true">
+    <span class="cc-ring"></span>
+    <span class="cc-dot"></span>
+    <span class="cc-label"></span>
+  </div>
+
+  <!-- Brand mark — top-left, outside the floating nav pill. The reference's own desktop logo is
+       a plain circular compass-mark icon in this exact spot (confirmed in its real CSS: the
+       .logo-desktop wrapper is visible by default and only display:none inside a smaller-
+       breakpoint media query) — reused here as a generic geometric mark, recolored to this
+       site's palette. The giant centered hero wordmark below still carries the actual name. -->
+  <a href="#top" class="site-brand" data-cursor="Click" aria-label="Khairul Ishra — home">
+    <svg class="brand-mark" width="40" height="40" viewBox="0 0 72 72" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path fill-rule="evenodd" clip-rule="evenodd" d="M35.5583 6.46515C19.4906 6.46515 6.46515 19.4906 6.46515 35.5583C6.46515 51.6261 19.4906 64.6515 35.5583 64.6515C51.6261 64.6515 64.6515 51.6261 64.6515 35.5583C64.6515 19.4906 51.6261 6.46515 35.5583 6.46515ZM0 35.5583C0 15.92 15.92 0 35.5583 0C55.1967 0 71.1167 15.92 71.1167 35.5583C71.1167 55.1967 55.1967 71.1167 35.5583 71.1167C15.92 71.1167 0 55.1967 0 35.5583Z" fill="currentColor"/>
+      <path fill-rule="evenodd" clip-rule="evenodd" d="M53.2974 23.503C54.2451 20.518 51.4143 17.7144 48.4385 18.6908L28.1688 25.3418C26.9955 25.7268 26.0788 26.6524 25.7052 27.8294L19.4244 47.6136C18.4768 50.5987 21.3076 53.4023 24.2834 52.4258L44.553 45.7749C45.7264 45.3899 46.643 44.4643 47.0167 43.2873L53.2974 23.503ZM36.3572 40.1761C38.9076 40.1761 40.9751 38.1086 40.9751 35.5582C40.9751 33.0078 38.9076 30.9403 36.3572 30.9403C33.8068 30.9403 31.7393 33.0078 31.7393 35.5582C31.7393 38.1086 33.8068 40.1761 36.3572 40.1761Z" fill="currentColor"/>
+    </svg>
+  </a>
+
+  <header class="site-header">
+    <nav class="nav-container">
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="navLinks">
+        <li class="nav-link-wrapper is-current"><a href="#top">Home</a></li>
+        <li class="nav-link-wrapper"><a href="#about">About</a></li>
+        <li class="nav-link-wrapper"><a href="#services">Services</a></li>
+        <li class="nav-link-wrapper"><a href="#process">Process</a></li>
+        <li class="nav-link-wrapper"><a href="#work">Projects</a></li>
+        <li class="nav-link-wrapper"><a href="#showreel">Showreel</a></li>
+      </ul>
+      <a href="#contact" class="nav-cta" data-cursor="Click">Let's Talk</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="top" class="hero">
+      <!-- Full-bleed hover layer — sits BEHIND everything else in the hero (z-index 1 vs. the
+           content's z-index 2), one image per thumbnail below, same order/index. Hovering (or,
+           with no mouse, tapping) a thumbnail reveals its own connected full image here; nothing
+           else in the hero moves or is covered — only this background changes. See main.js for
+           the open/closeFull state machine. -->
+      <div class="hero-full-images" aria-hidden="true">
+        <div class="hero-full-image" data-hero-full-image="0" style="background-image:url('assets/photos/header-1-bg.jpg?v=4')"></div>
+        <div class="hero-full-image" data-hero-full-image="1" style="background-image:url('assets/photos/header-2-bg.jpg?v=4')"></div>
+        <div class="hero-full-image" data-hero-full-image="2" style="background-image:url('assets/photos/header-3-bg.jpg?v=4')"></div>
+        <div class="hero-full-image" data-hero-full-image="3" style="background-image:url('assets/photos/header-4-bg.jpg?v=4')"></div>
+        <div class="hero-full-image" data-hero-full-image="4" style="background-image:url('assets/photos/header-5-bg.jpg?v=5')"></div>
+        <div class="hero-full-image" data-hero-full-image="5" style="background-image:url('assets/photos/header-6-bg.jpg?v=4')"></div>
+      </div>
+
+      <p class="hero-edge location" aria-hidden="true">[ Colombo, Sri Lanka ]</p>
+      <div class="hero-edge socials">
+        <a href="https://www.behance.net/khairulishra09" target="_blank" rel="noopener">Behance</a><span class="sep">/</span>
+        <a href="https://www.artstation.com/khairul_ishra" target="_blank" rel="noopener">ArtStation</a><span class="sep">/</span>
+        <a href="https://www.linkedin.com/in/khairul-ishra/" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+
+      <h1 class="sr-only">Khairul Ishra — 3D Artist &amp; Creative Designer</h1>
+      <!-- Per-character cycling loop — built up at runtime by main.js (setupHeroCharLoop) rather
+           than hand-written here: each of the 7 character columns ("Khairul"/"Ishra"/"Khairul",
+           the shorter word padded with a non-breaking space) is its own tiny 3-row clipped
+           window, and the columns transition at a slight stagger so the word-to-word change reads
+           as a per-character diagonal wave instead of the whole row sliding as one block.
+           aria-hidden since the sr-only h1 above already carries the real, static content. -->
+      <div class="hero-title-wrapper reveal-up" style="--d:1" aria-hidden="true">
+        <div class="hero-char-row" id="heroCharRow"></div>
+      </div>
+
+      <div class="hero-thumbs reveal-up" style="--d:2">
+        <img src="assets/photos/header-1.jpg?v=4" alt="3D burger render" loading="lazy" tabindex="0" data-cursor="">
+        <img src="assets/photos/header-2.jpg?v=4" alt="Dark fantasy character render" loading="lazy" tabindex="0" data-cursor="">
+        <img src="assets/photos/header-3.jpg?v=4" alt="Stylised furry creature render" loading="lazy" tabindex="0" data-cursor="">
+        <img src="assets/photos/header-4.jpg?v=4" alt="Warrior character sculpt" loading="lazy" tabindex="0" data-cursor="">
+        <img src="assets/photos/header-5.jpg?v=5" alt="Blood-stained ghost hand render" loading="lazy" tabindex="0" data-cursor="">
+        <img src="assets/photos/header-6.jpg?v=4" alt="Stylised explorer character" loading="lazy" tabindex="0" data-cursor="">
+      </div>
+
+      <div class="hero-bottom">
+        <div class="marquee-wrapper">
+          <div class="marquee-track" id="marqueeTrack">
+            <span>3D Modelling</span><span class="dot">●</span>
+            <span>3D Animation</span><span class="dot">●</span>
+            <span>2D Animation</span><span class="dot">●</span>
+            <span>Look Development</span><span class="dot">●</span>
+            <span>Texturing &amp; Shading</span><span class="dot">●</span>
+            <span>Rendering &amp; Lighting</span><span class="dot">●</span>
+            <span>Digital Illustration</span><span class="dot">●</span>
+            <span>Visual Effects (VFX)</span><span class="dot">●</span>
+            <span>Compositing</span><span class="dot">●</span>
+            <span>Video Editing</span><span class="dot">●</span>
+            <span>Graphic Design</span><span class="dot">●</span>
+            <span>Creative Direction</span><span class="dot">●</span>
+            <span>Motion Graphics</span><span class="dot">●</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="section section-glow">
+      <div class="container about-layout">
+      <div class="about-intro">
+        <p class="section-label">About</p>
+        <p class="about-hi">Hi, I&rsquo;m</p>
+        <h2 class="display-title about-name">Khairul Ishra<span class="dot">.</span></h2>
+        <p class="about-text">A 3D Generalist, VFX creator and graphic designer. I turn ideas into compelling visual stories, from concept and art direction to finished 3D and graphic work. My work covers 3D modelling, digital sculpting, look development, rigging, texturing, animation, VFX compositing and creative direction.</p>
+        <p class="about-text">I recently completed my BA (Hons) in Animation &amp; VFX at AMDT School of Creativity, in collaboration with Falmouth University, where I built a strong foundation in 3D production, visual effects, game development and creative technology.</p>
+        <button type="button" class="btn btn-outline-red" id="resumeBtn" data-cursor="Click" aria-haspopup="dialog">Request Resume <span class="btn-arrow" aria-hidden="true">&rarr;</span></button>
+      </div>
+      <figure class="about-portrait">
+        <img src="assets/photos/founder.jpg" alt="Khairul Ishra" loading="lazy">
+      </figure>
+      </div>
+    </section>
+
+    <section id="services" class="section">
+      <!-- Replaces several earlier wrong reads of the reference (a rotating-prism-with-text
+           build, a blurred/bokeh image cluster, then a burst-into-scattered-photo-tiles effect
+           that turned out to be a misread of the reference's own continuous cube rotation — the
+           "parts flying apart" look in a mid-scroll screenshot was really just the rigid cube's
+           faces foreshortened into diamonds while spinning, not a separate burst mechanic) — this
+           version is based on the user's own real screenshots of the reference in motion. Real
+           structure: a 500vh pinned-scroll container (.services-container), a position:sticky
+           inner stage (.services-sticky — plain CSS, no JS scroll-lock), 4 full-viewport text
+           panels stacked at the exact same position (.services-wrapper, one per real service)
+           that crossfade in sequence, and — beside the text — a small, sharp, legible 3-face
+           photo cube (one real photo per service on 2 of its faces, one fixed photo on the 3rd)
+           that spins continuously as you scroll, swapping its front/side photos exactly at each
+           rotation's most-foreshortened midpoint, where the swap is naturally hardest to notice.
+           See main.js setupServicesScroll for the scroll-progress-to-rotation math. -->
+      <div class="services-container" id="servicesContainer">
+        <div class="services-sticky">
+          <div class="services-heading">
+            <h2 class="section-title">Character Pipeline<span class="dot">.</span></h2>
+          </div>
+          <!-- 3-column layout: title (left) — cube, a separate full-viewport sibling positioned
+               dead center (dead center) — description+price (right). Real per-service content
+               unchanged, just split into two blocks instead of one so the cube has genuine room
+               between them (an earlier version stacked title+description together on the right
+               with the cube pushed off to 15vw from the left edge, which didn't match the
+               reference's actual 3-column arrangement at all). -->
+          <div class="services-wrapper" data-panel="0">
+            <div class="services-col services-col-title"></div>
+            <div class="services-col services-col-desc">
+              <h2 class="service-title">Sculpting</h2>
+              <p class="services-text">Developing the character&#39;s anatomy, facial features and proportions through detailed digital sculpting, establishing the foundation of the character.</p>
+            </div>
+          </div>
+          <div class="services-wrapper" data-panel="1">
+            <div class="services-col services-col-title"></div>
+            <div class="services-col services-col-desc">
+              <h2 class="service-title">Retopology</h2>
+              <p class="services-text">Creating clean, optimised geometry while preserving the original sculpt&#39;s shape and details, preparing the model for texturing, rigging and animation.</p>
+            </div>
+          </div>
+          <div class="services-wrapper" data-panel="2">
+            <div class="services-col services-col-title"></div>
+            <div class="services-col services-col-desc">
+              <h2 class="service-title">Texturing &amp; Look Development</h2>
+              <p class="services-text">Adding realistic skin tones, surface details, colour variations and material definition to bring depth, realism and personality to the character.</p>
+            </div>
+          </div>
+          <div class="services-wrapper" data-panel="3">
+            <div class="services-col services-col-title"></div>
+            <div class="services-col services-col-desc">
+              <h2 class="service-title">Final Look</h2>
+              <p class="services-text">Bringing the character together through hair creation, clothing, materials and final presentation, enhanced with lighting, rendering and compositing.</p>
+            </div>
+          </div>
+          <div class="cube-stage" aria-hidden="true">
+            <div class="cube-viewport">
+              <div class="service-cube" id="serviceCube"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="services-grid">
+        <div class="service-card tilt">
+          <h3>Sculpting</h3>
+          <p>High-detail digital sculpts, from the first base mesh to anatomy, facial features and fine skin detail.</p>
+        </div>
+        <div class="service-card tilt">
+          <h3>Retopology</h3>
+          <p>Clean, animation-ready topology with tidy edge flow and UVs that keeps every detail of the sculpt.</p>
+        </div>
+        <div class="service-card tilt">
+          <h3>Texturing &amp; Look Dev</h3>
+          <p>Skin, fabric and metal materials with colour, roughness and detail maps that hold up in close-ups.</p>
+        </div>
+        <div class="service-card tilt">
+          <h3>Final Look</h3>
+          <p>Hair, clothing, lighting, rendering and compositing that bring the finished character to life.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="gallery-strip" aria-hidden="true">
+      <a href="#work"><img src="assets/photos/hero-1005.jpg" alt="" loading="lazy"></a>
+      <a href="#work"><img src="assets/photos/work-180.jpg" alt="" loading="lazy"></a>
+      <a href="#work"><img src="assets/photos/hero-64.jpg" alt="" loading="lazy"></a>
+      <a href="#work"><img src="assets/photos/hero-823.jpg" alt="" loading="lazy"></a>
+      <a href="#work"><img src="assets/photos/hero-91.jpg" alt="" loading="lazy"></a>
+      <a href="#work"><img src="assets/photos/work-250.jpg" alt="" loading="lazy"></a>
+      <a href="#work"><img src="assets/photos/hero-1005.jpg" alt="" loading="lazy"></a>
+    </div>
+
+    <section id="process" class="section section-glow roadmap-section">
+      <div class="container">
+        <p class="section-label">Process</p>
+        <h2 class="display-title">How I Work<span class="dot">.</span></h2>
+        <p class="display-sub">From first idea to final render, follow the ribbon.</p>
+        <div class="roadmap" id="roadmap">
+          <svg class="roadmap-svg" aria-hidden="true">
+            <defs>
+              <linearGradient id="rmRibbon" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="1000">
+                <stop offset="0" stop-color="#ff7a45"/>
+                <stop offset=".5" stop-color="#f9452d"/>
+                <stop offset="1" stop-color="#d8301b"/>
+              </linearGradient>
+              <filter id="rmGlow" x="-20%" y="-20%" width="140%" height="140%">
+                <feGaussianBlur stdDeviation="10"/>
+              </filter>
+            </defs>
+            <path class="rm-track-edge" d=""/>
+            <path class="rm-track" d=""/>
+            <path class="rm-ribbon-glow rm-dash" d=""/>
+            <path class="rm-ribbon-edge rm-dash" d=""/>
+            <path class="rm-ribbon rm-dash" d=""/>
+            <path class="rm-ribbon-shine rm-dash" d=""/>
+            <circle class="rm-head" r="9" cx="-50" cy="-50"/>
+          </svg>
+          <ol class="roadmap-steps">
+            <li class="rm-step" style="--x:22%">
+              <span class="rm-node">01</span>
+              <div class="rm-body"><h3>Brief &amp; Reference</h3><p>Understanding the project requirements, gathering visual references and identifying the intended use of the final output, whether for film, games, product visualisation or print.</p></div>
+            </li>
+            <li class="rm-step" style="--x:50%">
+              <span class="rm-node">02</span>
+              <div class="rm-body"><h3>Concept &amp; Blockout</h3><p>Establishing initial forms, proportions, scale and composition through sketches and rough 3D blockouts before moving into detailed production.</p></div>
+            </li>
+            <li class="rm-step" style="--x:28%">
+              <span class="rm-node">03</span>
+              <div class="rm-body"><h3>Modelling &amp; Sculpting</h3><p>Creating organic and hard-surface models, progressing from initial shapes to refined forms and high-detail sculpts.</p><p class="rm-tools">ZBrush · Blender · Maya</p></div>
+            </li>
+            <li class="rm-step" style="--x:54%">
+              <span class="rm-node">04</span>
+              <div class="rm-body"><h3>Retopology &amp; UV Mapping</h3><p>Building clean, optimised topology and organised UV layouts to prepare models for animation, texturing and rendering.</p><p class="rm-tools">TopoGun · Maya · Blender</p></div>
+            </li>
+            <li class="rm-step" style="--x:24%">
+              <span class="rm-node">05</span>
+              <div class="rm-body"><h3>Texturing &amp; Look Development</h3><p>Creating detailed PBR materials, textures and shaders to establish realistic surface qualities, from skin and fabric to metal and other materials.</p><p class="rm-tools">Substance 3D Painter · Maya · Blender</p></div>
+            </li>
+            <li class="rm-step" style="--x:50%">
+              <span class="rm-node">06</span>
+              <div class="rm-body"><h3>Lighting, Rendering &amp; Compositing</h3><p>Setting up lighting, producing final renders and refining visuals through compositing and post-production to achieve the finished result.</p><p class="rm-tools">Blender · V-Ray · Arnold · Nuke · After Effects</p></div>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+    <section id="work" class="section section-glow">
+      <div class="container">
+        <p class="section-label">Projects</p>
+        <h2 class="display-title">What I Do<span class="dot">.</span></h2>
+        <p class="display-sub">Exploring creativity through 3D, animation, visual effects and digital design.</p>
+        <div class="work-boxes">
+          <a href="characters.html" class="work-box" data-cursor="View" data-link>
+            <div class="work-box-media" style="background-image:url('assets/photos/work-character.jpg');background-position:center 14%"><video class="work-box-video" data-src="assets/photos/motion/work-character.mp4?v=1" muted loop playsinline preload="none" aria-hidden="true"></video></div>
+            <div class="work-box-bar"><span class="work-box-title">3D Character Modelling</span><span class="work-box-arrow" aria-hidden="true">&rarr;</span></div>
+          </a>
+          <a href="hard-surface.html" class="work-box" data-cursor="View" data-link>
+            <div class="work-box-media" style="background-image:url('assets/photos/work-hard-surface.jpg')"><video class="work-box-video" data-src="assets/photos/motion/work-hard-surface.mp4?v=1" muted loop playsinline preload="none" aria-hidden="true"></video></div>
+            <div class="work-box-bar"><span class="work-box-title">Hard Surface Modelling</span><span class="work-box-arrow" aria-hidden="true">&rarr;</span></div>
+          </a>
+          <a href="food-modelling.html" class="work-box" data-cursor="View" data-link>
+            <div class="work-box-media" style="background-image:url('assets/photos/work-food.jpg')"><video class="work-box-video" data-src="assets/photos/motion/work-food.mp4?v=1" muted loop playsinline preload="none" aria-hidden="true"></video></div>
+            <div class="work-box-bar"><span class="work-box-title">Food Modelling</span><span class="work-box-arrow" aria-hidden="true">&rarr;</span></div>
+          </a>
+          <a href="game-development.html" class="work-box" data-cursor="View" data-link>
+            <div class="work-box-media" style="background-image:url('assets/photos/work-game.jpg')"></div>
+            <div class="work-box-bar"><span class="work-box-title">Game Development</span><span class="work-box-arrow" aria-hidden="true">&rarr;</span></div>
+          </a>
+          <a href="environment-modelling.html" class="work-box" data-cursor="View" data-link>
+            <div class="work-box-media" style="background-image:url('assets/photos/work-environment.jpg')"></div>
+            <div class="work-box-bar"><span class="work-box-title">Environment Modelling</span><span class="work-box-arrow" aria-hidden="true">&rarr;</span></div>
+          </a>
+          <a href="creature-modelling.html" class="work-box" data-cursor="View" data-link>
+            <div class="work-box-media" style="background-image:url('assets/photos/work-creature.jpg')"></div>
+            <div class="work-box-bar"><span class="work-box-title">Creature Modelling</span><span class="work-box-arrow" aria-hidden="true">&rarr;</span></div>
+          </a>
+          <a href="jewel-modelling.html" class="work-box" data-cursor="View" data-link>
+            <div class="work-box-media" style="background-image:url('assets/photos/work-jewel.jpg')"></div>
+            <div class="work-box-bar"><span class="work-box-title">Jewel Modelling</span><span class="work-box-arrow" aria-hidden="true">&rarr;</span></div>
+          </a>
+          <a href="vfx-compositing.html" class="work-box" data-cursor="View" data-link>
+            <div class="work-box-media" style="background-image:url('assets/photos/work-vfx.jpg')"><video class="work-box-video" data-src="assets/photos/motion/work-vfx.mp4?v=1" muted loop playsinline preload="none" aria-hidden="true"></video></div>
+            <div class="work-box-bar"><span class="work-box-title">Visual Effects (VFX) &amp; Compositing</span><span class="work-box-arrow" aria-hidden="true">&rarr;</span></div>
+          </a>
+          <a href="horror-hand.html" class="work-box" data-cursor="View" data-link>
+            <div class="work-box-media" style="background-image:url('assets/photos/work-horror-hand.jpg')"><video class="work-box-video" data-src="assets/photos/motion/work-horror-hand.mp4?v=1" muted loop playsinline preload="none" aria-hidden="true"></video></div>
+            <div class="work-box-bar"><span class="work-box-title">Horror Hand</span><span class="work-box-arrow" aria-hidden="true">&rarr;</span></div>
+          </a>
+          <a href="#" class="work-box" data-cursor="View">
+            <div class="work-box-media" style="background-image:url('assets/photos/work-180.jpg')"></div>
+            <div class="work-box-bar"><span class="work-box-title">Prop Modelling</span><span class="work-box-arrow" aria-hidden="true">&rarr;</span></div>
+          </a>
+          <a href="#" class="work-box" data-cursor="View">
+            <div class="work-box-media" style="background-image:url('assets/photos/hero-64.jpg')"></div>
+            <div class="work-box-bar"><span class="work-box-title">Product Modelling</span><span class="work-box-arrow" aria-hidden="true">&rarr;</span></div>
+          </a>
+          <a href="#" class="work-box" data-cursor="View">
+            <div class="work-box-media" style="background-image:url('assets/photos/hero-91.jpg')"></div>
+            <div class="work-box-bar"><span class="work-box-title">3D Animation</span><span class="work-box-arrow" aria-hidden="true">&rarr;</span></div>
+          </a>
+          <a href="#" class="work-box" data-cursor="View">
+            <div class="work-box-media" style="background-image:url('assets/photos/work-250.jpg')"></div>
+            <div class="work-box-bar"><span class="work-box-title">Graphic Design &amp; Motion Graphics</span><span class="work-box-arrow" aria-hidden="true">&rarr;</span></div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="showreel" class="section section-glow showreel-section">
+      <div class="container">
+        <h2 class="display-title">Showreel<span class="dot">.</span></h2>
+        <p class="display-sub">Exploring creativity through 3D, animation, visual effects and digital design.</p>
+        <div class="showreel-frame" id="showreelFrame">
+          <video id="showreelVideo" poster="assets/photos/showreel-poster.jpg" preload="none" playsinline>
+            <source src="assets/showreel.mp4" type="video/mp4">
+          </video>
+          <button type="button" class="showreel-play" id="showreelPlay" aria-label="Play showreel" data-cursor="Play">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>
+          </button>
+          <p class="showreel-soon">Showreel coming soon</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="stats-strip">
+      <div class="container">
+        <h2 class="section-title">Every project leaves a number behind.</h2>
+        <div class="stats-grid">
+          <div class="stat">
+            <span class="stat-num" data-count="40">40</span>
+            <div class="stat-line"></div>
+            <span class="stat-label">Projects Shipped</span>
+          </div>
+          <div class="stat">
+            <span class="stat-num" data-count="25">25</span>
+            <div class="stat-line"></div>
+            <span class="stat-label">Happy Clients</span>
+          </div>
+          <div class="stat">
+            <span class="stat-num" data-count="3">3</span>
+            <div class="stat-line"></div>
+            <span class="stat-label">Years Designing</span>
+          </div>
+          <div class="stat">
+            <span class="stat-num" data-count="24" data-suffix="h">24h</span>
+            <div class="stat-line"></div>
+            <span class="stat-label">Avg. Response Time</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+
+
+    <section class="cta-band">
+      <div class="container">
+        <h2 class="section-title">Let's Build Something That Moves.</h2>
+        <a href="#contact" class="btn btn-primary btn-glow" data-cursor="Click">Say Hello</a>
+      </div>
+    </section>
+
+    <section id="contact" class="section">
+      <div class="container contact-inner">
+        <p class="section-label">Contact</p>
+        <div class="founder-photo">
+          <img src="assets/photos/founder.jpg" alt="Khairul Ishra">
+        </div>
+        <h2 class="section-title">Get in touch</h2>
+        <p class="contact-text">Open to full-time design roles and freelance projects alike — based in Colombo, Sri Lanka, working with teams and clients everywhere.</p>
+        <a class="contact-email" href="mailto:ishranajeeb@gmail.com">ishranajeeb@gmail.com</a>
+        <div class="social-links">
+          <a href="https://www.behance.net/khairulishra09" target="_blank" rel="noopener">Behance</a>
+          <a href="https://www.artstation.com/khairul_ishra" target="_blank" rel="noopener">ArtStation</a>
+          <a href="https://www.linkedin.com/in/khairul-ishra/" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+
+        <form class="quick-contact-form" id="quickContactForm" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+          <p class="quick-contact-label">Or send a message directly — recruiters and clients both welcome</p>
+          <div class="form-row">
+            <label class="sr-only" for="qc-name">Name</label>
+            <input id="qc-name" type="text" name="name" placeholder="Your name" required>
+            <label class="sr-only" for="qc-email">Email</label>
+            <input id="qc-email" type="email" name="email" placeholder="you@email.com" required>
+          </div>
+          <label class="sr-only" for="qc-message">Message</label>
+          <textarea id="qc-message" name="message" rows="4" placeholder="Hiring, a project, or just saying hi..." required></textarea>
+          <button type="submit" class="btn btn-primary" data-cursor="Click">Send Message</button>
+          <p class="form-status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Lightbox — one reusable overlay, filled from whichever Portfolio/Showreel card was clicked
+       (see openLightbox in main.js). Real image, real title/category/year, closes on Escape,
+       backdrop click, or the close button. -->
+    <div class="resume-modal" id="resumeModal" hidden>
+    <div class="resume-backdrop"></div>
+    <div class="resume-card" role="dialog" aria-modal="true" aria-labelledby="resumeTitle">
+      <button type="button" class="resume-close" data-resume-close aria-label="Close">&times;</button>
+      <div class="resume-step" id="resumeFormStep">
+        <p class="section-label">Resume</p>
+        <h3 id="resumeTitle">Request my resume</h3>
+        <p class="resume-sub">Leave your details and I'll send my CV to your inbox.</p>
+        <form id="resumeForm" action="https://formsubmit.co/ajax/ishranajeeb@gmail.com" method="POST" novalidate>
+          <label class="sr-only" for="resumeName">Your name</label>
+          <input id="resumeName" name="name" type="text" placeholder="Your name" autocomplete="name" required maxlength="120">
+          <label class="sr-only" for="resumeEmail">Your email</label>
+          <input id="resumeEmail" name="email" type="email" placeholder="you@email.com" autocomplete="email" required>
+          <label class="sr-only" for="resumeCompany">Company (optional)</label>
+          <input id="resumeCompany" name="company" type="text" placeholder="Company (optional)" autocomplete="organization" maxlength="160">
+          <input class="resume-hp" name="_honey" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <button type="submit" class="btn btn-primary">Send request</button>
+          <p class="form-status" aria-live="polite"></p>
+        </form>
+      </div>
+      <div class="resume-step resume-done" id="resumeDoneStep" hidden>
+        <div class="resume-check" aria-hidden="true">&#10003;</div>
+        <h3>Request sent</h3>
+        <p class="resume-sub">Thanks! I've got your request and will get back to you with my resume soon.</p>
+        <button type="button" class="btn btn-outline-red" data-resume-close>Close</button>
+      </div>
+    </div>
+  </div><div class="lightbox" id="lightbox" aria-hidden="true">
+    <div class="lightbox-backdrop" data-lightbox-close></div>
+    <div class="lightbox-panel">
+      <button type="button" class="lightbox-close" data-lightbox-close aria-label="Close" data-cursor="Close">&times;</button>
+      <div class="lightbox-media" id="lightboxMedia"></div>
+      <div class="lightbox-info">
+        <span class="lightbox-name" id="lightboxName"></span>
+        <span class="lightbox-meta" id="lightboxMeta"></span>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-wrapper">
+      <span class="wordmark">
+        <span class="flip-letter" style="--i:0">K</span><span class="flip-letter" style="--i:1">h</span><span class="flip-letter" style="--i:2">a</span>
+        <span class="flip-letter" style="--i:3">i<span class="accent-tri"></span></span><span class="flip-letter" style="--i:4">r</span>
+        <span class="flip-letter" style="--i:5">u</span><span class="flip-letter" style="--i:6">l</span>
+        <span class="light-part">Ishra</span>
+      </span>
+      <p class="footer-tagline">Logo and motion design for brands that want to move — based in Colombo, Sri Lanka, working with clients everywhere.</p>
+      <div class="footer-links">
+        <a href="#top">Home</a>
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#process">Process</a>
+        <a href="#work">Projects</a>
+        <a href="#showreel">Showreel</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div class="footer-line"></div>
+      <div class="footer-bottom">
+        <p>&copy; <span id="year"></span> Khairul Ishra. All Rights Reserved.</p>
+        <p>Colombo, Sri Lanka.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js?v=43"></script>
+</body>
+</html>
