@@ -695,7 +695,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 }
 
 /* Services heading pinned inside the cube stage so it stays on screen with the cube */
-#services { padding-top: 0; }
+#services { padding-top: 0; padding-bottom: clamp(20px, 2.5vw, 48px); }
 .services-heading { position: absolute; top: clamp(96px, 13vh, 130px); left: 7vw; z-index: 2; pointer-events: none; }
 .services-heading .section-label { margin-bottom: 0.4rem; }
 .services-heading .section-title { font-size: clamp(2.2rem, 3.4vw, 3.6rem); margin: 0; }
