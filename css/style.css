@@ -267,13 +267,13 @@ ul { margin: 0; padding: 0; list-style: none; }
 /* endless marquee: two identical sets of photos slide left; when the first set has fully left,
    the loop restarts at the same spot so it looks continuous. Pauses on hover. */
 .gallery-strip { overflow: hidden; padding-block: 6px; border-bottom: 1px solid var(--glass-border); }
-.gallery-track { display: flex; width: max-content; animation: galleryMarquee 75s linear infinite; }
+.gallery-track { display: flex; width: max-content; animation: galleryMarquee 62s linear infinite; }
 .gallery-strip:hover .gallery-track { animation-play-state: paused; }
-.gallery-strip a { flex: 0 0 auto; width: max(230px, 18vw); margin-right: 6px; overflow: hidden; display: block; }
-.gallery-strip img { width: 100%; height: 190px; object-fit: cover; display: block; filter: saturate(0.92) contrast(1.04); transition: filter 0.3s ease, transform 0.4s ease; }
+.gallery-strip a { flex: 0 0 auto; width: auto; margin-right: 6px; overflow: hidden; display: block; }
+.gallery-strip img { width: auto; height: 260px; display: block; filter: saturate(0.92) contrast(1.04); transition: filter 0.3s ease, transform 0.4s ease; }
 .gallery-strip a:hover img { filter: none; transform: scale(1.06); }
 @keyframes galleryMarquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-@media (max-width: 900px) { .gallery-strip img { height: 140px; } .gallery-track { animation-duration: 53s; } }
+@media (max-width: 900px) { .gallery-strip img { height: 180px; } .gallery-track { animation-duration: 47s; } }
 @media (prefers-reduced-motion: reduce) { .gallery-track { animation: none; } }
 
 /* ---------- Portfolio / Showreel ---------- */
