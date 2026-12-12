@@ -661,7 +661,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 
 .showreel-section { text-align: center; }
 .showreel-section .display-sub { margin-inline: auto; }
-.showreel-frame { position: relative; max-width: 1220px; margin: 0 auto; border: 1.5px solid color-mix(in srgb, var(--red) 65%, transparent); border-radius: 16px; overflow: hidden; box-shadow: 0 0 60px rgba(190, 10, 20, 0.25); aspect-ratio: 1206 / 489; background: #000; }
+.showreel-frame { position: relative; max-width: 1220px; margin: 0 auto; border: 1.5px solid color-mix(in srgb, var(--red) 65%, transparent); border-radius: 16px; overflow: hidden; box-shadow: 0 0 60px rgba(190, 10, 20, 0.25); aspect-ratio: 16 / 9; background: #000; }
 .showreel-frame video { width: 100%; height: 100%; object-fit: cover; display: block; }
 /* Sized as a % of the frame so it lands exactly over the play mark baked into the poster image. */
 .showreel-play { position: absolute; left: 50%; top: 50%; width: 9.4%; aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; border: 2px solid #fff; background: rgba(95, 12, 14, 0.92); color: #fff; display: grid; place-items: center; cursor: pointer; transition: transform 0.2s ease, background-color 0.2s ease; }
@@ -670,7 +670,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 .showreel-frame.is-playing .showreel-play { display: none; }
 .showreel-soon { position: absolute; left: 50%; bottom: 8%; transform: translateX(-50%); margin: 0; padding: 8px 16px; border-radius: 999px; background: rgba(0, 0, 0, 0.7); font-size: 0.85rem; color: #fff; opacity: 0; transition: opacity 0.3s ease; pointer-events: none; }
 .showreel-frame.is-unavailable .showreel-soon { opacity: 1; }
-@media (max-width: 600px) { .showreel-frame { aspect-ratio: 16 / 10; } .showreel-play { width: 64px; } }
+@media (max-width: 600px) { .showreel-play { width: 64px; } }
 
 .founder-photo img { object-position: 50% 22%; }
 @media (prefers-reduced-motion: reduce) { .work-box-media .confetti-bit { display: none; } }
